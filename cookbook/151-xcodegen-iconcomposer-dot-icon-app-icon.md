@@ -1,6 +1,11 @@
 # 151 · Wire an Icon Composer `.icon` as a macOS app icon (Xcode 26, via xcodegen)
 
-**Tags:** Icon Composer, .icon, type: file, ASSETCATALOG_COMPILER_APPICON_NAME, actool, Liquid Glass, CFBundleIconName, Assets.car
+**Tags:** Icon Composer, .icon, type: file, ASSETCATALOG_COMPILER_APPICON_NAME, actool, Liquid Glass, CFBundleIconName, Assets.car, grey tile, gray square, icon jail, icon too small, macOS 26 Tahoe, appiconset, synchronized folder
+
+**Default for every macOS app icon.** On macOS 26+ a flat `AppIcon.appiconset` whose artwork draws
+its own rounded square, has transparent margins, or isn't fully opaque is shrunk onto a **grey tile**
+("icon jail"). A `.icon` can't hit this: macOS draws the squircle itself. See *Converting an existing
+flat icon* below.
 
 **Problem.** You designed the app icon in **Icon Composer** (Xcode 26) — a `Foo.icon` bundle
 (`icon.json` describing gradient fills + layer transforms, plus `Assets/*.png` layers). You want to
@@ -68,6 +73,62 @@ tests) will **not** catch a missing app icon. Catch it with `/check ship` (cookb
 the build for `Emplaced …AppIcon.icns`.
 
 ---
+
+---
+
+## Without xcodegen: Xcode 16+ synchronized folders
+
+If the target's source folder is a `PBXFileSystemSynchronizedRootGroup` (grep the `.pbxproj`), drop
+`AppIcon.icon` straight into that folder: it is picked up with no project edit. Name it after the
+existing `ASSETCATALOG_COMPILER_APPICON_NAME` (usually `AppIcon`) and **delete the old
+`Assets.xcassets/AppIcon.appiconset`**, otherwise two app icons share one name. Keep the rest of the
+catalog (AccentColor etc.). Used for: **MousePlus** (2026-12-06).
+
+## Converting an existing flat icon (the grey-tile fix)
+
+The flat PNG usually *is* "background squircle + foreground art". Split it:
+
+1. **Background → the `.icon`'s `fill`.** Sample the background's top and bottom colours and use a
+   `linear-gradient` fill (`orientation` `y: 0` = top). No PNG needed; it covers the whole canvas.
+2. **Foreground → one transparent PNG layer.** Key out the background with a small Swift/CoreGraphics
+   script: `alpha = smoothstep(lo, hi, max(r,g,b))` when the background is darker than the art,
+   times a radial (or bbox) falloff to drop the old squircle's rim and glow. Un-premultiply before
+   keying. Re-centre the art on a 1024 canvas so `translation-in-points` stays `[0, 0]`.
+3. **`icon.json`:** one group, one layer, `"glass": false` for textured or illustrated art (glass
+   smears it), `translucency.enabled: false`, `shadow neutral 0.5`. Set `scale` so the art covers
+   roughly the same share of the squircle as before (MousePlus: `1.08` gives about 69%).
+
+```json
+{ "fill": { "linear-gradient": ["srgb:0.29,0.05,0.27,1", "srgb:0.14,0.01,0.16,1"],
+            "orientation": { "start": {"x":0.5,"y":0}, "stop": {"x":0.5,"y":1} } },
+  "groups": [ { "layers": [ { "image-name": "Ring.png", "name": "Ring", "glass": false,
+                              "position": { "scale": 1.08, "translation-in-points": [0, 0] } } ],
+                "lighting": "individual", "specular": true,
+                "shadow": { "kind": "neutral", "opacity": 0.5 },
+                "translucency": { "enabled": false, "value": 0.5 } } ],
+  "supported-platforms": { "squares": "shared" } }
+```
+
+Hand-written `icon.json` is fine: Icon Composer opens and edits it afterwards.
+
+## Verify the way the system draws it
+
+`BUILD SUCCEEDED` and `Emplaced AppIcon.icns` don't show a grey tile. Render the built app through
+IconServices and look, ideally next to the previous build:
+
+```swift
+// swiftc -O sysicon.swift -o sysicon && ./sysicon Old.app New.app compare.png
+import AppKit
+let paths = Array(CommandLine.arguments.dropFirst().dropLast()), S = 512
+let img = NSImage(size: NSSize(width: S * paths.count, height: S)); img.lockFocus()
+for (i, p) in paths.enumerated() { NSWorkspace.shared.icon(forFile: p).draw(in: NSRect(x: i*S, y: 0, width: S, height: S)) }
+img.unlockFocus()
+try! NSBitmapImageRep(data: img.tiffRepresentation!)!.representation(using: .png, properties: [:])!
+    .write(to: URL(fileURLWithPath: CommandLine.arguments.last!))
+```
+
+The old flat build shows the grey tile; the `.icon` build fills the squircle. If Finder still shows
+the old look, it's the icon cache (cookbook 128).
 
 ## Notes
 - **Toolchain:** requires **Xcode 26 / macOS SDK 26** for the `.icon` format. With a lower deployment

@@ -15,6 +15,14 @@ emits the `.appiconset`. First-class on macOS (`import AppKit`), zero deps.
 
 Used for: **QuickStatsPanel** ("Abstract bars" icon, from a design-handoff prototype).
 
+> ⚠️ **Not for new icons on macOS 26 (Tahoe) or later — use cookbook 151 (`.icon`).** Tahoe only
+> lets a flat `AppIcon.appiconset` fill the icon slot if its artwork matches Apple's squircle
+> exactly. An icon that draws its *own* rounded square (this recipe's `0.2237 × size` corners), has
+> transparent margins, or isn't fully opaque (alpha 253 counts) is shrunk and parked on a **grey
+> tile** ("icon jail") in Finder, Get Info, Dock and Launchpad. Hit in MousePlus 2026-12-06 and
+> earlier apps. Keep this recipe only for pre-Xcode-26 toolchains, or as the source of a
+> foreground layer you then put in a `.icon`.
+
 ---
 
 ## Three gotchas this solves

@@ -21,7 +21,7 @@ DEPLOYMENT
 ├── [ ] Auto-update mechanism (Sparkle/App Store)
 ├── [ ] Version visible in UI (About window or Settings)
 ├── [ ] Notarized and code-signed (macOS)
-└── [ ] App icon at all required sizes
+└── [ ] App icon as an Icon Composer `.icon`   (a flat PNG set gets a grey tile on macOS 26)
 
 INFRASTRUCTURE
 ├── [ ] Diagnostic logging (to ~/Library/Application Support/)
@@ -43,7 +43,7 @@ APP CITIZENSHIP  (use the shared packages — don't rebuild per app)
 ├── [ ] Send Feedback + Support/Donate + About  → AppCitizenshipKit (one line)
 ├── [ ] In-app Help (Help menu + content)        → HelpMenu (appHELP), vendored — reachable via Command-Shift-?
 ├── [ ] Editable shortcuts (if app has hotkeys)  → ShortcutKit OR an equivalent in-app recorder
-└── [ ] App icon at all sizes                     → cookbook #76 generator
+└── [ ] App icon (Icon Composer `.icon`)        → cookbook #151 (#76 only for pre-Xcode-26 builds)
 
 PLATFORM-SPECIFIC
 ├── macOS: Menu bar (About, Preferences = Command-Comma, Quit)
