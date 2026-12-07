@@ -269,6 +269,22 @@ recorder.
 for the duration of the capture, and wrap the whole export in `try/finally` so the UI always
 unlocks. (Found: TestPatternGenerator 2026-07-03.)
 
+### Canvas Text Measurement Ignores `font-variant-numeric`
+
+**Symptom:** Digits measured for fixed-width slots (to stop a clock or counter jittering) come out
+too narrow for some fonts; the figures crowd or overlap their boxes. Only certain serifs are hit.
+
+**What it means:** Fonts such as Cormorant Garamond and Playfair Display default to old-style
+figures (5, 4, 9 dip below the line). Forcing `font-variant-numeric: lining-nums` in CSS fixes the
+look, but `CanvasRenderingContext2D.measureText()` has no numeric-variant setting, so it still
+measures the narrower old-style glyphs.
+
+**Fix:** Measure with a hidden DOM span that carries the same `font-variant-numeric` as the page
+(`position:absolute; visibility:hidden; white-space:pre`), read `getBoundingClientRect().width`,
+then remove it. Results match canvas for fonts without the feature. Remember that
+`font-variant-numeric` is one property: `tabular-nums` elsewhere silently drops `lining-nums`, so
+write both. (Found: FullscreenClocks 2026-12-07.)
+
 ---
 
 ## Quick Diagnostic Questions

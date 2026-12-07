@@ -157,6 +157,13 @@ Three things to know:
 - **lftp uploads dotfiles by default** — `.htaccess`, `.htpasswd` land on the server even though the verbose listing hides them. Confirm via SFTP `ls -a`.
 - **Keep the `-e` command string single-line.** On MaskTaster (2026-07-29, lftp via Homebrew) the multi-line `-e "` block exactly as written above failed *every* run with `mirror: Not connected` while `ls` on the same connection worked — it read as a transient network error and wasn't. Collapsing to one line (`-e "set sftp:auto-confirm yes; mirror -R --verbose --parallel=4 $STAGE_DIR $REMOTE_DIR; bye"`) fixed it permanently. If a mirror reports "Not connected" but `ls` connects, suspect the command string before the network.
 - **Credentials: macOS Keychain, not hardcoded** — `security add-generic-password -s <site>-strato -a <user> -w` (interactive prompt; nothing in history), then in the script `SFTP_PASS="${STRATO_PASS:-$(security find-generic-password -s <site>-strato -w)}"`. Per-Mac (add once on each), never syncable, never committable. Older scripts (Bookmarks `deploy.sh`, LUCESUMBRARUM `ship.sh`) still hardcode passwords — migrate + rotate when touched.
+- **Keep the password out of lftp's arguments** — `lftp -u "$USER","$PASS"` puts the password in
+  the process list, where any process of the same user can read it (`ps -ww`). Pass it through the
+  environment instead: `export LFTP_PASSWORD="$SFTP_PASS"` then `lftp --env-password -u "$SFTP_USER" -e "…" "sftp://$SFTP_HOST"`.
+  Also mask the username in `mirror --dry-run` output (it prints `sftp://user@host/…`):
+  pipe through `sed -E 's#sftp://[^@/]+@#sftp://#g'`. Reference: FullscreenClocks `scripts/deploy.sh`
+  (2026-12-07), which also stages only a whitelist of site files and adds `?v=<mtime>` cache-busters
+  to the uploaded `index.html` without touching the source.
 
 ### Idempotent: lftp checksums skip unchanged files
 
