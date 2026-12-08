@@ -21,6 +21,9 @@ into `$VIBE_HOME/AGENTS.md` (default: `~/.vibe/AGENTS.md`).
   the user's authorized scope without renewed task/wave permission. Explicit user limits prevail.
 - Keep changing state in `docs/PROJECT_STATE.md`, `IMPLEMENTATION_PLAN.md`, specs, decisions, and
   session logs. Keep `AGENTS.md` limited to durable repository guidance.
+- After verifying a reusable, non-obvious solution, proactively check for an existing cookbook
+  pattern and suggest `cookbook add` once if it is new; do not wait for `/log`. Follow
+  `[LOCAL_DIRECTIONS_PATH]/commands/cookbook.md` → Proactive recommendations.
 - Universal Directions docs are read from the master on demand. Never restore copied `docs/00_*.md`
   or other universal mirrors in consumer projects.
 
