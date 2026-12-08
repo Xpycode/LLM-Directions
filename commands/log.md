@@ -135,7 +135,7 @@ Route learnings to their **one home**; skip silently if nothing emerged (don't a
 
 | Emerged this session | Home |
 |---|---|
-| Reusable UI/window/export/lifecycle **pattern** ("finally got X working", "copied from [project]") | offer `/cookbook add` |
+| Reusable, non-obvious **pattern**, across languages/tools ("finally got X working", "copied from [project]") | follow `<master>/commands/cookbook.md` → Proactive recommendations; offer `cookbook add` only for a new candidate not already surfaced this session |
 | A **term** the user learned | `44_my-glossary.md` (or `/learned`) |
 | A real **architectural decision** | `decisions.md` — full entry (context/alternatives/rationale/consequences). Don't verbatim-copy the one-line session bullet; an ADR needs standalone context. |
 | A **gotcha** | the relevant shared guidance doc; use `AGENTS.md` only for Codex-specific operating constraints |

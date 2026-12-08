@@ -118,6 +118,10 @@ commit that never reaches origin is as invisible to the other Mac as an uncommit
 
 ## Pattern Cookbook (Auto-Trigger)
 
+After verifying a reusable, non-obvious solution, proactively check for an existing cookbook
+pattern and suggest `cookbook add` once if it is new; do not wait for `/log`. Follow
+`[LOCAL_DIRECTIONS_PATH]/commands/cookbook.md` → Proactive recommendations.
+
 When implementing a Swift/SwiftUI/web/macOS pattern, treat the cookbook as a **grep-first router** —
 never read the whole index. It's 155 patterns, one one-line summary each. Two-step lookup:
 
