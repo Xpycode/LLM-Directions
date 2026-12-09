@@ -1,5 +1,5 @@
 <!--
-TRIGGERS: philosophy, mindset, code validation and red flags, how to think, spot bugs, prompt developer
+TRIGGERS: philosophy, mindset, code validation and red flags, how to think, spot bugs, prompt developer, ELI5, explain like I'm five
 PHASE: any
 LOAD: full
 -->
@@ -114,6 +114,21 @@ Use at different zoom levels:
 - **Simplify:** "Explain this like I'm not a developer."
 
 Don't pretend to understand more than you do. Being upfront gets you better answers.
+
+### ELI5: Explain It Like I'm Five
+
+"Simplify" deserves its own zoom level: **"ELI5 [concept]"**. Use it whenever a term keeps appearing
+and you only half-understand it — that gap is exactly where silent misunderstandings live.
+
+What a good ELI5 does:
+- One concrete analogy from everyday life (like the glossary's mixing-board knobs for parameters,
+  `44_my-glossary.md`), before any jargon.
+- At most one technical term at a time, each with a one-line definition, only after the plain
+  picture is clear.
+- Stays accurate — it simplifies the explanation, never the facts.
+
+A useful red flag runs both ways: if the agent cannot explain its own change simply, it may not
+understand the change. "ELI5 what you just did" is one of the cheapest validation prompts available.
 
 ### Building Mental Models
 

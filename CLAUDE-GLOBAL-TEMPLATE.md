@@ -233,6 +233,10 @@ master. Universal guides are read from the master, not copied into projects.
 - **Shortcut readability:** in chat, questions, documentation and app-authored UI copy, spell out
   modifier and special-key names (for example, Command-Shift-P or Command-Comma); do not use
   shortcut glyphs, even with spaces. Native macOS menus retain their system-rendered symbols.
+- **ELI5 on request:** when the user asks for an ELI5 explanation, answer in plain everyday
+  language with one concrete analogy before any jargon; introduce each technical term only after
+  the plain picture is clear, with a one-line definition. An ELI5 simplifies the explanation,
+  never the facts. See `02_mental-model.md` → "ELI5: Explain It Like I'm Five".
 - Be direct, skip unnecessary preamble
 - Ask clarifying questions when unsure
 - Offer relevant docs from Directions when keywords match triggers
