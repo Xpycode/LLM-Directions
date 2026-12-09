@@ -12,6 +12,7 @@ LLM-Directions - Documentation system for AI-assisted development
 
 | Date | Focus | Outcome | Log |
 |------|-------|---------|-----|
+| 2026-12-09 | ELI5 convention from the LocalLLMs follow-up | Added ELI5-on-request to all three global templates plus a mental-model section and routing triggers; committed the LocalLLMs glossary learnings. Pushed and cleaned up merged branches, stale stashes and conflict leftovers. Next: run deploy scripts and observe ELI5 replies. | [log](2026-12-09.md) |
 | 2026-11-15 | Concise, plain-language assistant replies | Updated Codex, Claude and Vibe templates and verified local deployment. Logged Penumbra's light STE80 trial. Next: observe real replies; existing acceptance and recovery gates stay open. | [log](2026-11-15.md) |
 | 2026-11-12 | lot-map evaluation and equal Claude/Codex usage | Optional bounded trial candidate; source/web review only, nothing installed. User reports Claude Max €100 and Codex €100, used equally. Next: ordinary tasks in both tools; existing acceptance/recovery gates unchanged. | [log](2026-11-12.md) |
 | 2026-11-05 | Caret Desktop assessment for website projects | Saved optional one-page trial guidance and a web pointer; TheaterB is a possible future candidate. No installation or website edits. Next: consider on active website work; existing acceptance/recovery gates unchanged. | [log](2026-11-05.md) |

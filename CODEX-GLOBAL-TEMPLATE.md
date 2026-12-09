@@ -47,6 +47,10 @@ These instructions apply to Codex sessions using this Codex home. This file is d
 - **Shortcut readability:** in chat, questions, documentation and app-authored UI copy, spell out
   modifier and special-key names (for example, Command-Shift-P or Command-Comma); do not use
   shortcut glyphs, even with spaces. Native macOS menus retain their system-rendered symbols.
+- **ELI5 on request:** when the user asks for an ELI5 explanation, answer in plain everyday
+  language with one concrete analogy before any jargon; introduce each technical term only after
+  the plain picture is clear, with a one-line definition. An ELI5 simplifies the explanation,
+  never the facts. See `02_mental-model.md` → "ELI5: Explain It Like I'm Five".
 - **Fresh-build handoff authorization (October 27, 2026):** after successfully producing a fresh
   runnable app build for user testing, launch the exact fresh artifact without asking again.
   If replacement is needed, gracefully quit only the identified instance of the target app,
