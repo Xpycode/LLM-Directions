@@ -9,6 +9,10 @@
 <!-- Ideas and future work. Added by /spec deep, user input, or discovered during development. -->
 <!-- Priority: top = highest, bottom = lowest -->
 
+- [ ] 2026-12-09 — Optional cookbook extraction: keyboard-layout-aware shortcut labels from MousePlus (`KeyCodeNames.swift`, November 21). Candidate identified; addition not yet selected. See [cookbook review](sessions/2026-12-09.md#cookbook-review-and-extraction).
+- [ ] 2026-12-09 — Optional cookbook extraction: SQLite prefix bounds and SQL/Swift normalization parity from SmallDictionary (`DictionaryStore.swift`, December 8). Candidate identified; addition not yet selected. See [cookbook review](sessions/2026-12-09.md#cookbook-review-and-extraction).
+- [ ] 2026-12-09 — Optional cookbook extraction: coplanar flat-layer bounce-ray artifacts from Berlin3D (`build_scene.py`, December 7). Candidate identified; addition not yet selected. See [cookbook review](sessions/2026-12-09.md#cookbook-review-and-extraction).
+
 - [ ] 2026-11-12 — Optional [lot-map trial](sessions/2026-11-12.md) during ordinary Claude Code work. Recheck a reviewed revision and host compatibility; compare two sessions for useful visibility, correct background/hook indicators and responsiveness. No installation or trial selected. Preserve Directions hooks/statusline and authoritative records.
 
 - [ ] 2026-11-05 — Consider a [Caret Desktop one-page trial](26_ecosystem.md#caret-desktop--optional-website-trial)
