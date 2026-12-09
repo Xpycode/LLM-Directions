@@ -13,10 +13,9 @@
 - **Phase:** implementation — lean-efficiency execution authorized October 16.
   <!-- Phase changed: 2026-10-16 -->
 - **Focus:** make Directions leaner while preserving useful planning, evidence and work-preservation rules.
-- **Next:** run the deploy scripts to ship the ELI5-on-request bullet to the installed instruction
-  blocks, then observe the refreshed guidance (including ELI5 replies) on real tasks in Claude Code,
-  Codex and Vibe, used equally. Codex reads shared master commands directly; local installation
-  checks do not establish runtime adherence.
+- **Next:** review/commit the six cookbook additions when requested; preserve the separate ELI5
+  deployment pickup, then observe refreshed guidance in Claude Code, Codex and Vibe equally.
+  Local installation checks do not establish runtime adherence.
 - **Size decision:** user accepted the presented standalone, arrival and reuse-guidance increases;
   [scope](decisions.md#2026-10-17---accept-the-reviewed-instruction-size-increases). Runtime effects remain open.
 - **Pilot detour parked:** registry experiments and the unsent upstream draft are retained as
@@ -25,7 +24,7 @@
   results do not satisfy this gate or authorize provider requests.
 - **Execution:** [lean-efficiency plan](specs/directions-lean-efficiency-plan.md), LE01–LE16 complete;
   status/reuse follow-ups validated/committed; E1 awaits host evidence and remaining tradeoffs.
-- **Current handoff:** [ELI5 pickup](sessions/2026-12-09.md#next) supersedes prior pickup;
+- **Current handoff:** [cookbook closeout](sessions/2026-12-09.md#resume--cookbook-closeout), including the separate ELI5 pickup;
   [rollout evidence](verification/lean/rollout-2026-10-17/README.md).
 - **Deferred Mac-control:** [plan](IMPLEMENTATION_PLAN.md) Wave 1 / task 1.3 and Gate A remain incomplete.
   User set restart aside on October 16; do not resume restart/recovery work as the next-session default.
@@ -43,11 +42,11 @@
 
 ## Recent
 <!-- Last ~5 changes, one line each, plain language. Full detail → sessions/_index.md -->
+- **2026-12-09** — Added six cookbook patterns from recent project logs; proactive reminder guidance was deployed and pushed earlier. Three optional candidates retained in Backlog.
 - **2026-12-09** — Added an ELI5-on-request convention to all three global templates plus a mental-model section; committed the LocalLLMs glossary learnings. Deploys and runtime observation open.
 - **2026-11-15** — Added and locally deployed shorter, plain-language replies for Codex, Claude and Vibe; preserved detail when needed. Runtime consistency and existing gates remain open.
 - **2026-11-12** — Evaluated lot-map as an optional Claude Code trial; nothing installed. User uses Claude Max (€100) and Codex (€100) equally, superseding the Codex-primary preference. Existing gates remain open.
 - **2026-11-05** — Recorded Caret Desktop as an optional one-page trial for future active website work; TheaterB is a possible candidate. No installation or project changes; existing acceptance and recovery gates remain open.
-- **2026-10-28** — Refined shortcuts, interview, testing, debugging, architecture and review/planning guidance; verified local installation. Recorded Codex as the primary tool. Source checks pass; runtime adherence and E1 remain open.
 ## Progress
 - **Funnel:** Define ✅ · Plan ✅ · Build 🔶 — source implemented; acceptance incomplete.
 - **Readiness:** Features 🔶 · UI/Polish N/A · Testing 🔶 · Docs ✅ · Distribution 🔶 (local rollout authorized; host acceptance open).
@@ -139,8 +138,8 @@ October 16 planning direction above; retain them as evidence, not current execut
   Logs/checkpoint retain ignore rules. Native witness storage is machine-local and is not in Git.
   All approved windows ended. Recovery/clipboard and broader intervention proof remain pending.
 - Model fit: deep capability + high reasoning for recovery state/durability; active host setting not reliably visible.
-- Current tracker: 24 Backlog items; 2 Inbox items. Selected-plan progress remains separate.
+- Current tracker: 28 Backlog items; 3 Inbox items. Selected-plan progress remains separate.
 
 ---
 *Lean digest. Source of truth for current position; history lives in the linked files.*
-*Last updated: 2026-11-15.*
+*Last updated: 2026-12-09.*
