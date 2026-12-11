@@ -407,6 +407,24 @@ now emits the `vs origin/main: behind N · already-merged=YES|no` line.
 
 ---
 
+### Rule 1d: The never-pushed repo — no remote means no other copy
+
+`.git` is excluded from Syncthing, so a repo with **no remote** (or a branch with **no upstream**)
+exists only on the Mac that made it. `git status -sb` prints `## main` with no `...origin/main`, no
+ahead/behind counts, and a clean tree — which reads as "in sync" at a glance. It is the opposite: the
+other Mac sees the files (via Syncthing) but none of the history, and a reset of this Mac loses it.
+
+**Fix:** the global pre-flight prints `NO REMOTE` / `NO UPSTREAM for <branch>`. On either, stop and
+offer to create the GitHub repo (`gh repo create Xpycode/<Name> --source . --remote origin`;
+visibility is the user's call — scan history for secrets and personal emails before going public)
+and push branches **and tags**. Create the remote at `/setup` time, not at release time.
+
+Source: SmallDictionary 2026-12-10 — six waves, 17 commits and the `v1.0.0` release tag existed only on
+the M1 Max; the session-start pre-flight was misread as in sync, and the gap surfaced only when the
+release push failed with `'origin' does not appear to be a git repository`.
+
+---
+
 ## Rule 2: Verify machine-specific state on the actual machine before acting on it
 
 OS-level state — registered system extensions, installed apps, mounted filesystems, captured fixtures, scratch dirs, DerivedData — is **per-machine by default**. The journal entry "we built FSKitSample on the M4 Pro and toggled the extension on" is a claim about the M4 Pro. If you're on M1 Max, none of that state exists here regardless of what the journal says.

@@ -54,8 +54,12 @@ fresh/reset Mac has the source on disk but **no repo** — history lives only on
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git fetch --quiet 2>/dev/null
   git status -sb | head -1; git status --porcelain | head -1
+  # A repo with no remote/upstream reads as "clean" — but its history exists only on this Mac.
+  B=$(git branch --show-current)
+  if [ -z "$(git remote)" ]; then echo "NO REMOTE — history exists only on this Mac"
+  elif [ -n "$B" ] && ! git rev-parse -q --verify '@{u}' >/dev/null 2>&1; then echo "NO UPSTREAM for $B — not pushed anywhere"; fi
   # …and the question `git status` structurally cannot answer: has the DEFAULT branch moved past me?
-  B=$(git branch --show-current); D=$(git symbolic-ref -q --short refs/remotes/origin/HEAD || echo origin/main)
+  D=$(git symbolic-ref -q --short refs/remotes/origin/HEAD || echo origin/main)
   if [ -n "$B" ] && [ "origin/$B" != "$D" ] && git rev-parse -q --verify "$D" >/dev/null; then
     echo "vs $D: behind $(git rev-list --count HEAD..$D) · already-merged=$(git merge-base --is-ancestor HEAD $D && echo YES || echo no)"
   fi
@@ -69,8 +73,8 @@ its **last** command, so appending a conditional makes the block return non-zero
 conditional is false — firing the "NO `.git`" branch inside a perfectly healthy repo. Verified
 2026-07-28.)*
 
-Read **three** things — the ahead/behind counts, whether the tree is dirty, **and the `vs origin/main`
-line** — then act (these are *confirmed* actions — offer, don't silently mutate the tree):
+Read **four** things — the ahead/behind counts, whether the tree is dirty, the `vs origin/main`
+line, **and any `NO REMOTE` / `NO UPSTREAM` line** — then act (these are *confirmed* actions — offer, don't silently mutate the tree):
 
 - **behind > 0, tree clean** → safe fast-forward. Offer to `git pull` *before* editing — it's lossless,
   and another Mac may have already done the work you're about to start (the copy-vs-drift duplicate-
@@ -95,6 +99,14 @@ line** — then act (these are *confirmed* actions — offer, don't silently mut
   Rebase or merge `origin/main` in before trusting a test run — a clean cherry-pick onto a moved base
   is not the same as a correct one. Re-run the suite and compare the count to the last known-good.
 - **in sync, clean** → proceed normally.
+- **`NO REMOTE`** → ⚠️ the repo was never pushed anywhere. `.git` is excluded from Syncthing, so every
+  commit exists **only on this Mac** — `git status` reads clean because there is nothing to compare
+  against (tell-tale: `## main` with no `...origin/main`). Tell the user and offer to create the GitHub
+  repo (`gh repo create Xpycode/<Name> --source . --remote origin`, visibility is the user's call;
+  scan history for secrets/personal emails first if public), then push branches **and tags**.
+  SmallDictionary 2026-12-10: 17 commits + the `v1.0.0` tag lived only on the M1 Max; read as "in sync".
+- **`NO UPSTREAM for <branch>`** → a remote exists but this branch was never pushed. Offer
+  `git push -u origin <branch>`, unless the user says it is deliberately local.
 - **NO `.git`** (Syncthing stripped it) → **invoke the `git-bootstrap` skill** before any edit/commit.
   It does the safe init → fetch → **mixed**-reset → verify (HTTPS-via-`gh`, no SSH; identity
   `Luces Umbrarum <87826179+Xpycode@users.noreply.github.com>`). **Never `reset --hard` blind** —
