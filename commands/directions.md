@@ -26,7 +26,7 @@ Present them grouped by theme, using the descriptions read from the files:
 - **Workflow:** `/setup` · `/status` (+ `context`, `arrive` modes) · `/log` (end-of-session: close,
   depart, handoff, phase, compound, blockers) · `/decide` · `/learned`
 - **Plan & build:** `/spec` (+ `deep`, `examples`) · `/make-plan` · `/execute` (+ `next`)
-- **Quality:** `/check` (`code` | `ship` | `security`) · `/cookbook`
+- **Quality:** `/refine` (quick, comprehensive by default, deep) · `/check` (`code` | `ship` | `security` | `design`) · `/cookbook`
 - **Isolation & testing:** `/worktree` · `/test-app`
 - **Meta:** `/directions` (this, + `update`)
 

@@ -1,6 +1,6 @@
 ---
 name: directions
-description: Use the shared Directions development workflow for project setup, status, specs, plans, execution, review, logs, decisions, cookbook patterns, testing, and worktrees. Trigger for slash or slashless Directions requests such as /status arrive, log clear, /execute, or /directions update, and requests to execute or resume an approved plan in a Directions project.
+description: Use the shared Directions development workflow for project setup, status, specs, plans, execution, review, logs, decisions, cookbook patterns, testing, and worktrees. Trigger for slash or slashless Directions requests such as /status arrive, log clear, /refine, refine quick, refine deep, /execute, or /directions update, and requests to execute or resume an approved plan in a Directions project.
 ---
 
 # Directions

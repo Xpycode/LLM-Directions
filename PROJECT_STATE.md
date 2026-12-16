@@ -1,6 +1,6 @@
 # Project State
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-16
 
 > **Lean digest — target <50 lines.** Current state + a short changelog, then pointers to detail
 > files. History lives in `decisions.md` and `sessions/_index.md`, not here.
@@ -24,7 +24,7 @@
   results do not satisfy this gate or authorize provider requests.
 - **Execution:** [lean-efficiency plan](specs/directions-lean-efficiency-plan.md), LE01–LE16 complete;
   status/reuse follow-ups validated/committed; E1 awaits host evidence and remaining tradeoffs.
-- **Current handoff:** [cookbook closeout](sessions/2026-12-09.md#resume--cookbook-closeout), including the separate ELI5 pickup;
+- **Current handoff:** [refinement reviews](sessions/2026-12-16.md#resume), including the prior cookbook and ELI5 pickup;
   [rollout evidence](verification/lean/rollout-2026-10-17/README.md).
 - **Deferred Mac-control:** [plan](IMPLEMENTATION_PLAN.md) Wave 1 / task 1.3 and Gate A remain incomplete.
   User set restart aside on October 16; do not resume restart/recovery work as the next-session default.
@@ -42,11 +42,11 @@
 
 ## Recent
 <!-- Last ~5 changes, one line each, plain language. Full detail → sessions/_index.md -->
+- **2026-12-16** — Added an app refinement review with three depths. First interactive trials remain open.
 - **2026-12-09** — Added six cookbook patterns from recent project logs; proactive reminder guidance was deployed and pushed earlier. Three optional candidates retained in Backlog.
 - **2026-12-09** — Added an ELI5-on-request convention to all three global templates plus a mental-model section; committed the LocalLLMs glossary learnings. Deploys and runtime observation open.
 - **2026-11-15** — Added and locally deployed shorter, plain-language replies for Codex, Claude and Vibe; preserved detail when needed. Runtime consistency and existing gates remain open.
 - **2026-11-12** — Evaluated lot-map as an optional Claude Code trial; nothing installed. User uses Claude Max (<plan-amount>) and Codex (<plan-amount>) equally, superseding the Codex-primary preference. Existing gates remain open.
-- **2026-11-05** — Recorded Caret Desktop as an optional one-page trial for future active website work; TheaterB is a possible candidate. No installation or project changes; existing acceptance and recovery gates remain open.
 ## Progress
 - **Funnel:** Define ✅ · Plan ✅ · Build 🔶 — source implemented; acceptance incomplete.
 - **Readiness:** Features 🔶 · UI/Polish N/A · Testing 🔶 · Docs ✅ · Distribution 🔶 (local rollout authorized; host acceptance open).

@@ -145,6 +145,7 @@ LLM-Directions/ (this repo — read on demand, never copied)
 | `/setup` | Detect project state, offer setup/migration |
 | `/decide` | Record an architectural decision |
 | `/learned` | Add term to personal glossary |
+| [`/refine`](commands/refine.md) (`quick`, default, `deep`) | Audit an existing app, preserve strengths and separate fixes from optional ideas |
 | `/cookbook` | Manage reusable code patterns |
 | `/directions` (`update`) | Show all available commands; pull latest Directions from GitHub |
 | `/worktree` | Parallel session isolation via git worktrees |

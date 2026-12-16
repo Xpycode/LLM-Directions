@@ -10,7 +10,7 @@ These instructions apply to Codex sessions using this Codex home. This file is d
 - A project uses Directions when `docs/PROJECT_STATE.md` exists (or `PROJECT_STATE.md` in the
   Directions master).
 - Use the `directions` skill for `/setup`, `/status`, `/log`, `/decide`, `/learned`, `/spec`,
-  `/make-plan`, `/execute`, `/check`, `/cookbook`, `/worktree`, `/test-app`, and `/directions`.
+  `/make-plan`, `/execute`, `/refine`, `/check`, `/cookbook`, `/worktree`, `/test-app`, and `/directions`.
   Slashless forms such as `status arrive` and `log clear` are equivalent when a slash command is
   intercepted by the interface.
 - The master `commands/*.md` files are the single procedural source of truth. Read the matching
