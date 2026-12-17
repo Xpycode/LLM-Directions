@@ -63,9 +63,10 @@ xcrun notarytool store-credentials "Manifest" \
 ```
 Test: `xcrun notarytool history --keychain-profile "Manifest"`.
 
-> Manifest's stored profile is named **`Manifest`**; key at
-> `~/ProgrammingProjects/99-AUTH/AuthKey_6HTCUZ9L7L.p8` (Key ID `6HTCUZ9L7L`,
-> Issuer `935e3a4d-b8fc-4110-a24f-89d7da84b6ab`).
+> Profile names, ASC Key IDs and Issuer IDs are personal facts: the `.p8` lives in the
+> `~/ProgrammingProjects/99-AUTH` vault (`AuthKey_<KEY_ID>.p8`), and the real identifiers stay in
+> the vault's README — never in a tracked file. Publishing a Key ID + Issuer ID is what forced the
+> 2026-12 account-wide key rotation; see cookbook #198 for the rotation procedure.
 
 ## The release chain
 

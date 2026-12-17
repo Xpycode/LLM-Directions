@@ -5,6 +5,13 @@ SHA-256 and byte counts in `baseline/manifest.json`. The manifest retains HEAD a
 status. Existing platform-guide and planning edits are part of this working-tree baseline, not
 changes attributable to this execution. Copies are immutable evaluation fixtures, not routed guides.
 
+**Re-frozen 2026-12-17 (post privacy rewrite):** the history rewrite scrubbed blobs in these
+fixtures, so the original manifest hashes no longer matched and `--check-baseline` had been
+failing since. The manifest was regenerated against current post-rewrite bytes (84 files; one
+deleted `22_macos-platform` sync-conflict copy dropped) and `61_distribution-notarization.md` was
+scrubbed of the ASC Key ID + Issuer ID, matching the live guide. Original capture date, HEAD and
+dirty status are retained in `manifest.json` for the record.
+
 | Source | September bytes | Execution-start bytes |
 |---|---:|---:|
 | CODEX-GLOBAL-TEMPLATE.md | 8,406 | 8,406 |

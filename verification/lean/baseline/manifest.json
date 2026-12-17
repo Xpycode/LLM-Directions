@@ -32,8 +32,8 @@
       "sha256": "f968c52d30de1d141fee86d6f86339288bb642450db0a4c5388a465bec3cb1f1"
     },
     "14_project-identity.md": {
-      "bytes": 4576,
-      "sha256": "bb8203d2473d5b31fc9d07dc818c41d84e00ba195c45637f48a624eb36dca52b"
+      "bytes": 4592,
+      "sha256": "8f76350b0dfa5e33541c88e3194196e85bafafb8fffd7e53628bb09a45b0f1bf"
     },
     "20_swiftui-gotchas.md": {
       "bytes": 31934,
@@ -46,10 +46,6 @@
     "22_macos-platform.md": {
       "bytes": 24564,
       "sha256": "37b02be04a6011323b15f7c8ba27e1c3d89060961ead313018b959cd3fdf8ce2"
-    },
-    "22_macos-platform.sync-conflict-20260908-223816-OLVB77F.md": {
-      "bytes": 22895,
-      "sha256": "13591ad85660422db1f65505bf4fae20b4822ac1e12f8e0e7f651eb321d08f62"
     },
     "23_claude-code-cli.md": {
       "bytes": 14272,
@@ -72,8 +68,8 @@
       "sha256": "54915d4eb9ea59242e6a11a10c4a2649ba40f037f1ca76df3928c0bbbb8f40ae"
     },
     "28_xcode-signing-and-sourcekit.md": {
-      "bytes": 11501,
-      "sha256": "9545f15143a6137c5f250a1d70d018fddfae13df6358729b1c71781a1e8ea9d3"
+      "bytes": 11517,
+      "sha256": "7a5439a1e24a630842ce4113fe970b06b0642f9d736e93341456a01bad2694db"
     },
     "29_web-strato-hosting.md": {
       "bytes": 17026,
@@ -92,8 +88,8 @@
       "sha256": "f7468bb2b2266f6fbf1c931ad066f2ba38ea3208566a0f95e1c32a59f36024f8"
     },
     "34_testing.md": {
-      "bytes": 22037,
-      "sha256": "4f89dcdf15eee989b909d807ef654ac85ff9af85091a1b7b21d5729cb504bb19"
+      "bytes": 22028,
+      "sha256": "77b7d8392d42af711c7641fd8ed8306ca808200f6f85fcd37ce8cb7694ac9c8e"
     },
     "35_ai-code-quality.md": {
       "bytes": 8303,
@@ -104,8 +100,8 @@
       "sha256": "8f51bd9ea5c53b82af608c1769d62adf12d34ad86c65157e97895330d85b6307"
     },
     "37_multi-mac-discipline.md": {
-      "bytes": 42094,
-      "sha256": "3fb42b1cd08840280ee3d2477f1004d89cfdd370e4fc2555ccc1e49ad0acf71e"
+      "bytes": 42098,
+      "sha256": "72dc33536e6d20083d3975c6abdeb652bb45035c59cc9830783e334e8d6b55d5"
     },
     "38_ios-swiftui-state.md": {
       "bytes": 13336,
@@ -136,8 +132,8 @@
       "sha256": "8c3dfe39b33ffe6a92ced4522e63d9fc7249c4a32a37df297e69fb91239876a3"
     },
     "45_packages.md": {
-      "bytes": 4864,
-      "sha256": "dbc34949a15e7b97ba344f83eeb61cd12c51652c89d5e2a4ae163eb359aaa2ff"
+      "bytes": 4855,
+      "sha256": "6b3e3636164a1289fba5e83f54dee2e9fe2b7028a816cc47ba2b7c0fd1d2bbae"
     },
     "46_main-menu.md": {
       "bytes": 3969,
@@ -192,8 +188,8 @@
       "sha256": "11f86ce8bdcbeba5fa01dfdd426310b6ab0b37dd6a38ef56b3a1c344c051fdda"
     },
     "61_distribution-notarization.md": {
-      "bytes": 7821,
-      "sha256": "c07e06ce85705c68ba58720c09980ef96b27fc3e35199957e7edcb882a4deecf"
+      "bytes": 8020,
+      "sha256": "da2cf8695cff3410266a591a9fe2118925ff5e3016cc75495541fa3179316059"
     },
     "62_final-stretch-triage.md": {
       "bytes": 5179,
@@ -236,8 +232,8 @@
       "sha256": "709bd87c5e4482ee3ddc7eeaf5bc4f111060f03bf695938582eb1587931fd9ae"
     },
     "PROJECT_STATE.md": {
-      "bytes": 10852,
-      "sha256": "3ef2984423378e5b638700de0b0a83143559560cffc0c02da9de22870031921d"
+      "bytes": 10843,
+      "sha256": "4a7df93a7f1988d90a9ba04123d951470a8360b2947ff5a52e74c67f9d28211b"
     },
     "README.md": {
       "bytes": 9951,
@@ -248,8 +244,8 @@
       "sha256": "43ef77346f96b352814c72cb7faed9d7a46d654fb51b4d96277f413fc43d0c0b"
     },
     "codex/skills/directions/SKILL.md": {
-      "bytes": 4591,
-      "sha256": "5bfbb4b36580fa331c1440786d513fd16da1ec20673ff7e4ab2c89e474245689"
+      "bytes": 4582,
+      "sha256": "70c13e42715b1e6b4d8df2b792e8960d52a4c016882e9ce5e1614aff3b92dd0a"
     },
     "commands/check.md": {
       "bytes": 7439,
@@ -264,8 +260,8 @@
       "sha256": "d7fa035dba78627a135c1f9df6c0b03cfbe1c0eb32ad5f06a1bad6e92819a167"
     },
     "commands/directions.md": {
-      "bytes": 3754,
-      "sha256": "7618c50c11212222d99a60534db21576d7eeb3e35b8e3dba09101072adfb4b82"
+      "bytes": 3745,
+      "sha256": "6a1d1b2cc44db7a2c6ffa0778bbb58df759a0782515d91ee5b2674fe572ce8d9"
     },
     "commands/execute.md": {
       "bytes": 11104,
@@ -292,20 +288,20 @@
       "sha256": "4b7b1a4570e868c4dc28402f2bf8f459469c7880eabeade4bfca93e9cfe202df"
     },
     "commands/status.md": {
-      "bytes": 8212,
-      "sha256": "91dd2a3909ff6a6adee5650954be2f003b524c5c254e152f7fe1d07a5b63af57"
+      "bytes": 8203,
+      "sha256": "aa4b99d1854e2bc0559d1c150a9e4234c43c6a4e198d72172ba88eaf79c12ce5"
     },
     "commands/test-app.md": {
-      "bytes": 4874,
-      "sha256": "c6c2f003b69a81d11d8390cc2ed6768634e1e1f81c44657b520ec1dfe112e698"
+      "bytes": 4829,
+      "sha256": "050431d375028461cdadbfa8ca3f216097531ad7a6de7803dcc67faf384223e4"
     },
     "commands/worktree.md": {
       "bytes": 4111,
       "sha256": "e0cc118cdc8af3ec43584570fc5a2c6b38fe89ebb1d12e5c8d04e385606e3c99"
     },
     "decisions.md": {
-      "bytes": 50367,
-      "sha256": "51f2a9c04b18bc131f9571ccda4c094ce28cb498524b5f45319352b2b5aac02e"
+      "bytes": 50405,
+      "sha256": "3cc0eedd0d17b7dc1b56262fbc929d5dc7974828ff0e4d5b115d8588b7037206"
     },
     "deploy-codex.sh": {
       "bytes": 6421,
@@ -343,5 +339,7 @@
       "bytes": 19407,
       "sha256": "d07c8816c3e3a24e87539d79b2a7d336c911fab07f0224fb1e5bd6c810b3a95e"
     }
-  }
+  },
+  "regenerated": "2026-12-17",
+  "regeneration_reason": "2026-12-17 privacy rewrite changed all blobs (original head/dirty_status kept); manifest re-frozen post-rewrite after scrubbing ASC key identifiers from 61 and dropping 1 deleted sync-conflict files. Privacy-scan patterns now include ASC Key IDs and the Issuer UUID."
 }
