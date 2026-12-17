@@ -85,3 +85,9 @@ secrets.*
 *secrets.json
 *credentials.json
 service-account*.json
+
+# Private vault — personal facts, synced via Syncthing, never committed (see private/README.md)
+private/
+
+# Machine-local Claude settings must never be tracked
+.claude/settings.local.json

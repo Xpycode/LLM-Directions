@@ -114,6 +114,31 @@ catch {
 
 ---
 
+## Personal Data in the Public Master
+
+This repository is public. Identifying **facts** are not secrets, but they are still personal data:
+home paths, real names, team IDs, subscription amounts, hostnames with handles. Three tiers keep
+them out of the remote without losing them:
+
+| Tier | Location | Holds |
+|---|---|---|
+| **Public master** (this repo) | tracked, pushed | Templates, patterns and **placeholders only** — `<PAID_TEAM_ID>`, `<Developer ID name>`, `<plan-amount>`, `~/`-relative paths |
+| **Private vault** | `private/` (gitignored, synced across Macs via Syncthing) | Personal facts agents need on every Mac: Apple team IDs, Developer ID CN, renewal dates, plan amounts — see `private/README.md` |
+| **Machine-local** | `~/.config/directions/` | Facts true for one machine only (`this-mac` label, per-Mac tool state) |
+
+Rules:
+
+- A public file references the vault with a placeholder and points at `private/<file>`; the real
+  value lives only in the vault. Credentials (passwords, keys, tokens) go one tier further —
+  Keychain or a machine-local file, never the vault.
+- Home paths are written `~/...`, never `/Users/<name>/...` — tilde expands per machine.
+- **Run `scripts/privacy-scan.sh` before any push to the public remote.** It fails on personal
+  patterns in tracked files and on commit authors that are not noreply addresses.
+- `git log --format='%ae' | sort -u` is the author check; configure tools to commit as the GitHub
+  noreply identity. `.claude/settings.local.json` is machine-local and must never be tracked.
+
+---
+
 ## Healthcare/HIPAA Considerations
 
 If handling health data, additional rules apply:

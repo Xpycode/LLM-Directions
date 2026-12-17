@@ -12,6 +12,12 @@ Canonical identifiers, signing settings, and Info.plist defaults for Luces Umbra
 | Developer name       | `Luces Umbrarum`      |
 | Copyright line       | `Copyright © <YEAR> Luces Umbrarum. All rights reserved.` |
 
+> Placeholders resolve from the **private vault** (`private/apple-developer.md` — gitignored, synced
+> across Macs, never pushed): `<PAID_TEAM_ID>` → the paid Individual Program team ID,
+> `<PERSONAL_TEAM_ID>` → the free Personal Team, `<Developer ID name>` → the Developer ID
+> Application CN. The vault is the only home for the real values; this public file keeps
+> placeholders. Run `scripts/privacy-scan.sh` before pushing.
+
 ---
 
 ## Bundle Identifier Patterns
