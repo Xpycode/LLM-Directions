@@ -81,6 +81,8 @@ HStack(spacing: 0) {
 
 ## 3. AppKit Controls (All Interactive Elements via NSViewRepresentable)
 
+For editable shortcuts follow the [LLM-UsageStatus recorder standard](33_app-minimums.md#macos-shortcut-recorder).
+
 Do **not** use SwiftUI interactive controls (`Button`, `Toggle`, `Picker`, `Stepper`, `Slider`, `DatePicker`, `ColorPicker`, segmented `Picker`). Wrap their AppKit equivalents via `NSViewRepresentable` for consistent native macOS appearance.
 
 **Why:** SwiftUI controls on macOS use `.bordered` / Catalyst-like styling (rounded capsules, padded toggles) that look like an iPad port. AppKit controls give the classic pro-Mac look — rectangular buttons with subtle ~4pt corner radius, compact toggles, native popup menus.

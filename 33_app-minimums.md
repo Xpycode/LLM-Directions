@@ -409,9 +409,30 @@ Ship a `help-manifest.json` + `help-*.md` in the app target. Reference apps: Con
 
 ### Editable shortcuts → `ShortcutKit` (only if the app has hotkeys)
 
-Local package at `1-macOS/zPackages` (local-path dep, no remote). `ShortcutRecorder(shortcut:title:)`
-+ `ShortcutStore<Action>`. Reference app: ClipSmart. Hardcoded `.keyboardShortcut(...)` does **not**
-count as user-editable.
+Use ShortcutKit or an equivalent in-app recorder. See Aloft (ClipSmart) for package integration.
+A fixed `.keyboardShortcut(...)` alone does not count as user-editable.
+
+#### macOS shortcut recorder
+
+Use **LLM-UsageStatus** as the visual and interaction reference for editable shortcuts in macOS Settings.
+WebsiteStatus uses the same AppKit field. This standard applies to new recorders and revisions.
+
+- Put the action name above the row. Center the full shortcut (for example, Control-Option-Command-L)
+  in regular 13-point proportional system text. Use a subtle field background, a one-point separator
+  border and six-point corner radius. Allow room for long localized names. Place **Reset to Default**
+  beside the field when a default exists. Keep Clear available if the action supports unbinding.
+- The whole field starts capture. Support keyboard activation and VoiceOver. Show “Type shortcut…”
+  in place with an accent border. Skip extra Record, pencil and Save controls for ordinary capture.
+- Accept a valid combination immediately. Preserve layout-aware key names and app-specific conflict
+  rules. Explain a refusal inline and keep the previous binding usable. Escape or focus loss cancels.
+  Reset goes through the same validation and registration path. Keep explicit confirmation where
+  reassignment affects another action.
+- Check both appearances and keyboard-only use. Change a binding, reopen Settings, verify it works,
+  then try cancellation, a conflict and reset. Confirm that failed changes leave the last binding intact.
+
+Reference field in `~/ProgrammingProjects/1-macOS/LLM-UsageStatus/01_Project/Sources/App/ShortcutRecorderField.swift`
+and row in `~/ProgrammingProjects/1-macOS/LLM-UsageStatus/01_Project/Sources/App/SettingsWindowController.swift`.
+Cookbook #111 covers direct activation. ShortcutKit's existing Save flow differs from this default.
 
 ### Updates → Sparkle (directly)
 

@@ -1,6 +1,6 @@
 # Project State
 
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-17
 
 > **Lean digest — target <50 lines.** Current state + a short changelog, then pointers to detail
 > files. History lives in `decisions.md` and `sessions/_index.md`, not here.
@@ -13,9 +13,10 @@
 - **Phase:** implementation — lean-efficiency execution authorized October 16.
   <!-- Phase changed: 2026-10-16 -->
 - **Focus:** make Directions leaner while preserving useful planning, evidence and work-preservation rules.
-- **Next:** review/commit the six cookbook additions when requested; preserve the separate ELI5
-  deployment pickup, then observe refreshed guidance in Claude Code, Codex and Vibe equally.
-  Local installation checks do not establish runtime adherence.
+- **Next:** run a `/check conflicts` pass over the 29 cookbook candidate pairs (start with #99 vs #180);
+  on the M4 Pro, open a Directions session and run `scripts/recover-after-history-rewrite.sh` if that
+  clone still exists. The ramen trial remains optional Backlog. Observe refreshed guidance in
+  Claude Code, Codex and Vibe equally; local installation checks do not establish runtime adherence.
 - **Size decision:** user accepted the presented standalone, arrival and reuse-guidance increases;
   [scope](decisions.md#2026-10-17---accept-the-reviewed-instruction-size-increases). Runtime effects remain open.
 - **Pilot detour parked:** registry experiments and the unsent upstream draft are retained as
@@ -24,7 +25,7 @@
   results do not satisfy this gate or authorize provider requests.
 - **Execution:** [lean-efficiency plan](specs/directions-lean-efficiency-plan.md), LE01–LE16 complete;
   status/reuse follow-ups validated/committed; E1 awaits host evidence and remaining tradeoffs.
-- **Current handoff:** [refinement reviews](sessions/2026-12-16.md#resume), including the prior cookbook and ELI5 pickup;
+- **Current handoff:** [session cleanup reporting](sessions/2026-12-17.md#resume), including the prior refinement, cookbook and ELI5 pickup;
   [rollout evidence](verification/lean/rollout-2026-10-17/README.md).
 - **Deferred Mac-control:** [plan](IMPLEMENTATION_PLAN.md) Wave 1 / task 1.3 and Gate A remain incomplete.
   User set restart aside on October 16; do not resume restart/recovery work as the next-session default.
@@ -42,11 +43,15 @@
 
 ## Recent
 <!-- Last ~5 changes, one line each, plain language. Full detail → sessions/_index.md -->
+- **2026-12-17** — Remediated the public repo's personal data: history rewritten and force-pushed
+  (noreply authors, scrubbed blobs), private vault added for personal facts, privacy scan guards pushes.
+  User actions open: GitHub Support cache purge, M1 Max re-clone.
+- **2026-12-17** — Added a saved-note conflict check (Reddit/Kepler-inspired): a cookbook candidate-pair
+  script, a `/check conflicts` mode, and contradiction hooks in `cookbook add` and `/decide`. First scan:
+  29 candidate pairs, none confirmed yet.
+- **2026-12-17** — Session close now reports reviewed temporary files at size or low-space thresholds. Try it after a ProjectCleaner session.
 - **2026-12-16** — Added an app refinement review with three depths. First interactive trials remain open.
 - **2026-12-09** — Added six cookbook patterns from recent project logs; proactive reminder guidance was deployed and pushed earlier. Three optional candidates retained in Backlog.
-- **2026-12-09** — Added an ELI5-on-request convention to all three global templates plus a mental-model section; committed the LocalLLMs glossary learnings. Deploys and runtime observation open.
-- **2026-11-15** — Added and locally deployed shorter, plain-language replies for Codex, Claude and Vibe; preserved detail when needed. Runtime consistency and existing gates remain open.
-- **2026-11-12** — Evaluated lot-map as an optional Claude Code trial; nothing installed. User uses Claude Max (<plan-amount>) and Codex (<plan-amount>) equally, superseding the Codex-primary preference. Existing gates remain open.
 ## Progress
 - **Funnel:** Define ✅ · Plan ✅ · Build 🔶 — source implemented; acceptance incomplete.
 - **Readiness:** Features 🔶 · UI/Polish N/A · Testing 🔶 · Docs ✅ · Distribution 🔶 (local rollout authorized; host acceptance open).
@@ -142,4 +147,4 @@ October 16 planning direction above; retain them as evidence, not current execut
 
 ---
 *Lean digest. Source of truth for current position; history lives in the linked files.*
-*Last updated: 2026-12-09.*
+*Last updated: 2026-12-17.*

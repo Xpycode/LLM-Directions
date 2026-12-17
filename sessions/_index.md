@@ -12,6 +12,8 @@ LLM-Directions - Documentation system for AI-assisted development
 
 | Date | Focus | Outcome | Log |
 |------|-------|---------|-----|
+| 2026-12-17 | Note-conflict check, ramen review, privacy audit | Integrated a cookbook conflict check (script + `/check conflicts` + prevention hooks); deferred a ramen trial; scrubbed personal data from commit history and tracked files (private vault added). Next: confirm candidate pairs; other Mac needs a re-clone. | [log](2026-12-17.md) |
+| 2026-12-17 | Track temporary files at session close | Added and tested project-scoped cleanup reporting, refreshed the local Claude command, and pushed the shared workflow. Next trial is in ProjectCleaner. | [log](2026-12-17.md) |
 | 2026-12-16 | Review existing apps | Added refine and Codex routing. Isolated installation passed. Try in two app projects and preserve pending deployment work. | [log](2026-12-16.md) |
 | 2026-12-09 | ELI5 convention and cookbook recovery | ELI5 templates/glossary work preserved; deployment pending. Cookbook reminders deployed/pushed earlier; reviewed 80 records and added #190–195, uncommitted. Three optional candidates tracked. Next: cookbook review/commit on request; retain ELI5 pickup and existing gates. | [log](2026-12-09.md) |
 | 2026-11-15 | Concise, plain-language assistant replies | Updated Codex, Claude and Vibe templates and verified local deployment. Logged Penumbra's light STE80 trial. Next: observe real replies; existing acceptance and recovery gates stay open. | [log](2026-11-15.md) |
@@ -31,7 +33,6 @@ LLM-Directions - Documentation system for AI-assisted development
 | 2026-09-04 | Make Directions first-class for a Codex-primary period using evidence from the ten most recently active projects | Added the Codex deployer and global routing, provider-neutral model/context guidance, current Codex controls and mappings, artifact-freshness gates, and tailored AGENTS.md files for all ten audited projects. Hooks remain an evidence-gated follow-up. | [log](2026-09-04.md) |
 | 2026-09-02 | Make Claude-specific model-tier guidance behave correctly when Directions commands run in Codex | Updated the Codex adapter to skip Claude-only model markers and `/model` nudges, translating useful guidance into model strength and reasoning effort without guessing active settings. Next: exercise more shared commands and adapt proven incompatibilities. | [log](2026-09-02.md) |
 | 2026-09-01 | Make Directions first-class and easy to invoke in Codex without duplicating its command library | Added the Codex entry point and template, aligned setup docs, and made bare requests such as `/status arrive` and `log clear` the primary convention while retaining `$directions` compatibility. Next: exercise the short forms in consumer projects. | [log](2026-09-01.md) |
-| 2026-08-30 | Make the Claude Code Directions workflow usable from Codex without creating a drifting copy | Added a validated `$directions` adapter backed by the live command files and enabled Codex's model/folder/branch/context/token status line. Next: exercise status, checks, and a real project close; adapt only proven incompatibilities. | [log](2026-08-30.md) |
 
 ---
 

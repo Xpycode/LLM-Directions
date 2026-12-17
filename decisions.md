@@ -611,3 +611,10 @@ run multiple vendor CLIs locally.
 
 ---
 *Add decisions as they are made. Future-you will thank present-you.*
+
+### [2026-12-17] - Personal-data tier system for the public master
+**Context:** The public GitHub repository had accumulated identifying personal data: a personal email and machine hostnames in commit authors, both Apple team IDs with the renewal date, subscription amounts, ~90 files with the local home path, and the Developer ID CN (MACHINES.md violated its own no-personal-names policy). Full audit 2026-12-17; no secrets found anywhere.
+**Options:** Accept and only stop future leaks · scrub current files but leave history · scrub + rewrite history + move the facts into a private vault.
+**Decision:** Full remediation. Three tiers: the public master keeps placeholders only (`<PAID_TEAM_ID>`, `<PERSONAL_TEAM_ID>`, `<Developer ID name>`, `<plan-amount>`, `~/`-relative paths); a gitignored `private/` vault synced across Macs by Syncthing holds personal facts agents need everywhere; `~/.config/directions/` stays machine-local. `scripts/privacy-scan.sh` guards pushes (generic patterns built in; personal patterns load from `private/privacy-patterns.txt`). History was rewritten with git-filter-repo — authors to the GitHub noreply identity, blobs scrubbed, `.claude/settings.local.json` untracked and purged — and force-pushed to main.
+**Rationale:** Scrubbing only the current files leaves the data in history, and identity facts cannot be rotated like credentials — purge plus tiering is the durable fix. The vault keeps the facts usable by agents on every Mac without publishing them; Syncthing is device-to-device with no cloud copy.
+**Consequences:** All commit SHAs changed — external SHA links break. The other Mac must re-clone (never pull) and copy its local `.claude/settings.local.json` aside first. GitHub Support should be asked to purge cached pre-rewrite views. Pre-rewrite backup: `~/directions-backup-pre-rewrite-2026-12-17.bundle`.

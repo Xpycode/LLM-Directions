@@ -9,6 +9,20 @@
 <!-- Ideas and future work. Added by /spec deep, user input, or discovered during development. -->
 <!-- Priority: top = highest, bottom = lowest -->
 
+- [x] 2026-12-17 — ~~Decide on the public-repo privacy remediation~~ **Completed same day**: full
+  remediation — history rewritten (authors to noreply, blobs scrubbed, settings.local.json purged)
+  and force-pushed; personal facts moved to the private vault; `scripts/privacy-scan.sh` guards
+  pushes. Remaining user actions: ask GitHub Support to purge cached pre-rewrite views, and run
+  `bash scripts/recover-after-history-rewrite.sh` on the M4 Pro if it still holds a clone (the
+  M1 Max, where the rewrite happened, is already on the new history). See the
+  [ADR](decisions.md) and [audit](sessions/2026-12-17.md#session-2026-12-17-second-thread-note-conflict-check-ramen-review-privacy-audit).
+- [ ] 2026-12-17 — Optional [ramen](https://github.com/Dachacho/ramen) trial for cross-CLI sessions: local Go
+  front-end for Claude Code, Codex, Gemini and OpenCode with mid-thread agent switching. Complementary to
+  Directions but no Mistral Vibe support; assess the daemon's attack surface first — do not enable mobile
+  pairing (LAN/Tailscale) before a security pass. No installation selected yet.
+- [ ] 2026-12-17 — Run a real `/check conflicts` pass over the 29 cookbook candidate pairs (start with
+  #99 netrc deploy vs #180 Keychain credential halves); confirm or clear, then resolve any real conflicts
+  with the user deciding which note wins.
 - [ ] 2026-12-09 — Optional cookbook extraction: keyboard-layout-aware shortcut labels from MousePlus (`KeyCodeNames.swift`, November 21). Candidate identified; addition not yet selected. See [cookbook review](sessions/2026-12-09.md#cookbook-review-and-extraction).
 - [ ] 2026-12-09 — Optional cookbook extraction: SQLite prefix bounds and SQL/Swift normalization parity from SmallDictionary (`DictionaryStore.swift`, December 8). Candidate identified; addition not yet selected. See [cookbook review](sessions/2026-12-09.md#cookbook-review-and-extraction).
 - [ ] 2026-12-09 — Optional cookbook extraction: coplanar flat-layer bounce-ray artifacts from Berlin3D (`build_scene.py`, December 7). Candidate identified; addition not yet selected. See [cookbook review](sessions/2026-12-09.md#cookbook-review-and-extraction).

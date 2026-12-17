@@ -79,6 +79,11 @@ change or when asked. Use the installed Atlas plugin skill for commands; this se
    not interrupt another session's app or use `--allow-disrupt`.
 4. Evidence is an Atlas screenshot (or `atlas collect`ed file) of the claimed state.
 5. End with `atlas close --app NAME` / `atlas cleanup --apply` for what this task opened.
+6. Launch apps via `atlas job start` with a short `--timeout` (e.g. 600), not the 3600 s default:
+   an `uncertain` reply needs `atlas restart`, which your own running job blocks, and the job
+   can't be stopped until recovery — so it waits out the timeout. Also verify the executable
+   with `atlas apps --all`: `atlas open --app NAME` can start an older moved-aside
+   (`installs/held/…`) copy of the same bundle ID. (SmallDictionary, 2026-12-17.)
 
 Excluded: the user's desktop, `atlas switch`/`logout`/locking, `ATLAS_ACTOR`, and app-hosted
 `xcodebuild test`, which still launches on the user's desktop. Machine readiness: `MACHINES.md`.

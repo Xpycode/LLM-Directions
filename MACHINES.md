@@ -36,9 +36,13 @@
 | AppProbe (UI automation) | ❌ not installed (no app, nothing on PATH) — fall back to AX-by-name automation (never coordinate clicks; display scaling breaks them) |
 | jq | ✅ (required by `hooks/install.sh` / `redeploy.sh`) |
 | Atlas (helper UI testing) | ✅ 0.1.3, CLI `~/.local/bin/atlas`; helper home `/Users/atlas`; `atlas doctor` ready — 2026-11-27. A SwiftUI quit-confirmation window could not be clicked through Atlas (`focus-changed`/`unlisted`, its buttons absent from `elements`); `atlas close --app` quits the app instead |
+| Atlas helper second display | The helper has a second virtual display left of the main one (origin x −1920) that Atlas cannot capture or click. If it holds focus, new app windows centre there (`atlas windows` shows x −1460) regardless of saved frames. Fix: `atlas windows && atlas click <empty main-desktop point>` before `atlas open` — 2026-12-09 |
 | macOS 27.2 SDK (Xcode 27.2) | ⚠️ ignores `UIDesignRequiresCompatibility`: toolbar items get system glass capsules, so the App Shell flat toolbar does not hold in builds from this Mac. The M4 Pro's Xcode 26.3 builds with the macOS 26 SDK — 2026-11-28 (Waveform Cue build 11) |
 | Core Graphics/Core Text render hashes | Differ from the M4 Pro (macOS 15.8.1): pixel-hash baselines need a per-OS table — 2026-11-27 (Waveform Cue) |
 | Playwright (Python) browsers | ❌ bundled Chromium not downloaded (`chrome-headless-shell-1254` missing in TheaterB's `.venv`) — launch with `p.chromium.launch(channel="chrome", headless=True)` to use installed Google Chrome instead of `playwright install` — 2026-12-07 (TheaterB render check) |
+| `codesign` relative paths | ⚠️ `codesign --verify`/`-dv` given a **relative** bundle path fails with `No such process` (exit 1) for some bundles; the same bundle verifies with its absolute path. Always pass absolute paths — 2026-12-09 (VideoSelector builds 8/9) |
+| Notarization | ✅ keychain profile `Manifest` works for any app (account-wide; `xcrun notarytool submit … --keychain-profile Manifest --wait`); `VideoSorter` profile absent here — 2026-12-09 (VideoSelector build 11) |
+| `codesign --sign` by name | ⚠️ the identity name (Developer ID CN — see the **private vault**, `private/apple-developer.md`) fails from the shell with `no identity found` (the `Ü` gets mangled), and a `for` loop under `set -e` carries on. Sign by SHA-1 instead: `D3002F5085B4512CAE0CC1A6DF30FAF717D83B62` (Developer ID Application, `<PAID_TEAM_ID>`) — 2026-12-09 |
 | House packages | Canonical `zPackages` is `~/ProgrammingProjects/1-macOS/zPackages` (git, has `AppShellKit`/`ProcessKit`); `~/ProgrammingProjects/zPackages` is a stale partial copy — 2026-11-27 |
 
 **Targeted recheck 2026-09-05:** macOS is now 27.0 (26A5421a); Xcode remains 26.6
