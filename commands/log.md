@@ -180,6 +180,37 @@ an app project alone is not a trigger. No-control or keep-running restrictions r
 record unresolved recovery even in plain mode. A timer, log or switch request cannot authorize
 control. Ordinary plain/pre-clear mode does not commit or push. No-commit and no-push always win.
 
+## Session temporary files (all close modes)
+
+Before finalizing the log, reconcile temporary output from this session and any previous
+entries for this project on this Mac. Use a short `Temporary files` section in today's
+session log when entries change. Record the machine, absolute path, purpose and release
+condition (for example, regenerable after the build finishes, or retain until review).
+During work, capture these details when creating substantial temporary output so the
+close can reuse them. At close, fill any gaps from observed session activity.
+Carry still-open entries forward via a single current inventory in `temporary-files.md`
+beside `PROJECT_STATE.md`, created only when needed. Refresh entries by machine and path,
+preserve other sessions' entries, and retire confirmed missing entries on their originating Mac.
+Use session evidence and the inventory; do not crawl sibling projects or infer ownership from age.
+
+After resolving app handoffs, pass **only verified, regenerable, idle** paths from this
+project to the master helper. Keep active builds, handoff apps, evidence awaiting review,
+backups and uncertain or mixed directories out of the estimate. Select disjoint cache
+subdirectories where appropriate. Recheck old entries against their release conditions
+and current use. An empty candidate list is valid.
+
+```sh
+python3 "<master>/scripts/session-temp-report.py" "/absolute/project/root" ["/absolute/candidate/path" ...]
+```
+
+The helper only measures. It reports when eligible allocations reach **1 GB** or filesystem
+space available to the process falls **below 20 GB** on the project volume (decimal GB).
+Keep a successful silent check out of the user-facing summary. On a trigger, include the
+reported total and up to three largest paths with their sizes and regeneration reasons from
+the inventory, or say no eligible paths were identified. Label the free-space metric as
+filesystem available; Finder can show a different value. Report incomplete measurements
+as such and finish logging. Deletion requires a separate request.
+
 ## 8 · Next-session model-fit reminder  (pre-clear or Mac-handoff only)
 
 Read the recorded next action and apply `60_model-selection.md` → **User-Facing Model-Fit Notice**.
