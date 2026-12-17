@@ -26,3 +26,9 @@ follow-up addenda, side-discoveries, multi-round investigation — put that deta
 log instead and link to it, or add a one-line pointer here ("see `sessions/YYYY-MM-DD.md` for
 detail"). Don't let a single ADR grow past a screen; that's a sign it should be split or trimmed
 to a Condensed Log entry once it's no longer current.
+
+**Supersede check:** before appending, `rg -i` the decisions file for the same subject. If an
+earlier decision covered it, add one line to the new entry —
+`**Supersedes:** [old entry link] — <why the old choice no longer holds>` — so old and new
+decisions cannot silently disagree. If it merely reaffirms, skip the line. If the clash is bigger
+than one decision, `/check conflicts` owns the reconciliation.

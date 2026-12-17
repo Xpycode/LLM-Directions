@@ -38,8 +38,10 @@ user request. The criteria apply across languages and tools; elapsed time alone 
 value, and a quickly solved but reusable gotcha can qualify.
 
 1. Search the master index and pattern Tags using the lookup procedure above. Read relevant
-   matches to establish whether the solution is already covered. If the master is unavailable,
-   report that novelty could not be checked; do not claim the candidate is new.
+   matches to establish whether the solution is already covered — and whether it contradicts an
+   existing pattern. If the master is unavailable, report that novelty could not be checked; do
+   not claim the candidate is new. A contradiction is surfaced with the recommendation; the user
+   decides which note wins before anything is added.
 2. For a genuinely new candidate, briefly name the pattern, the working source file, and why it
    would help another project. Recommend `cookbook add` once per candidate in the session.
 3. Keep working on the authorized task. A recommendation does not authorize an addition. Add
@@ -58,16 +60,21 @@ Quick-add a pattern you just built.
 1. Infer the pattern, working source file, and one-line purpose from the conversation. Ask in one
    turn only for any missing information; do not make the user repeat an accepted recommendation.
 2. Compute the next number `NNN` = highest existing `cookbook/NNN-*.md` + 1.
-3. Create `cookbook/NNN-<kebab-slug>.md`:
+3. **Contradiction check** — grep the index and Tags for the candidate's keywords; read matching
+   files. If the new pattern contradicts one, say so and let the user decide first: supersede the
+   old note, adjust the new one, or add anyway. Do not add a silent contradiction.
+4. Create `cookbook/NNN-<kebab-slug>.md`:
    - `# NNN — <title>`
    - `**Tags:** <5–10 comma-separated search keywords>` (APIs, symbols, error strings, concepts)
    - `**Extracted from:** <project> (<date>)`
    - The write-up: the problem, the gotcha/why, and a **≤~50-line** code snippet. Keep the whole
      file **≤~10KB**.
-4. Add **exactly one** row to `PATTERNS-COOKBOOK.md`:
+5. Add **exactly one** row to `PATTERNS-COOKBOOK.md`:
    `| NNN | [NNN-slug.md](cookbook/NNN-slug.md) | <≤200-char summary> |`
    Add it in numeric order. The summary is a distillation — the detail lives in the file.
-5. Confirm: "Added #NNN to the cookbook (file + index row)."
+6. If step 3 superseded an old note, add the `> **Superseded by:** #NNN` line to it (or
+   `/check conflicts` rules if the disposition is bigger).
+7. Confirm: "Added #NNN to the cookbook (file + index row)."
 
 ### `/cookbook update`
 

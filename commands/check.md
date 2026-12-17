@@ -9,6 +9,7 @@ and `/minimums`.** It has four modes:
 | **`ship`** | review + minimums | before a release — production readiness + baseline features |
 | **`security`** | security-audit | before deploy, after auth/input/upload changes |
 | **`design`** | *(new 2026-07-18)* | after building/editing UI — LLM-tell + design-token audit |
+| **`conflicts`** | *(new 2026-12-17)* | when saved notes may contradict — after several `/cookbook add`s, before relying on a pattern or decision |
 
 ## Golden rule — audit and present, don't interrogate
 
@@ -138,6 +139,26 @@ Audit UI against **`42_design-system.md`** (house design system) + the app's own
    `code`; end with the one question: which of the 3 to apply.
 
 ---
+
+## Mode: `conflicts`
+
+Saved notes = the pattern cookbook (`cookbook/` + `PATTERNS-COOKBOOK.md`), `decisions.md`, and
+the numbered guides. Find pairs that contradict; **the user decides which note is right.**
+
+1. **Candidates** — run `<master>/scripts/note-conflicts.py` (exit 1 lists tag-overlap pairs;
+   `--min-shared 1` widens the net). It is a reading list, not a verdict: shared tags mean
+   *same topic*, never *contradicts*. For a specific doubt, use `rg -i '<keyword>'` across
+   `PATTERNS-COOKBOOK.md`, `decisions.md` and the numbered guides instead of the pair scan.
+2. **Verify in context** — read only the paired files; a pair is only a **Real conflict** once
+   context confirms: same subject, incompatible guidance. Same subject + compatible advice is
+   **Related**, not a conflict.
+3. **Report** — one bucketed table, same shape as `code`:
+   - **Real conflict (decide):** same subject, incompatible guidance — quote both sides, `file` each.
+   - **Related but compatible:** overlap worth knowing, no contradiction.
+   - Skip pairs that are plain noise.
+4. **One question, then fix** — ask which note is right for all Real conflicts at once. Only then
+   edit: the losing note gets a `> **Superseded by:** <winner>` line at the top, and a `/decide`
+   entry records the resolution. Do not merge both notes unasked, and never auto-delete.
 
 ## What `/check` does NOT do
 
